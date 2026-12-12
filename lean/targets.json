@@ -31,8 +31,8 @@
         "locator": "Erdős (1976), PDF page 10, the paragraph on the distinct values among pairwise sums and products. Erdős (1980), printed p. 112, gives the integer formulation. Erdős and Szemerédi (1983), p. 213, the conjecture immediately following equation (1). Erdős Problems #52 states the finite-integer-set formulation.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the conjecture in print in 1976. Paul Erdős and Endre Szemerédi gave the foundational two-sided estimates in Theorem 1 of their 1983 paper. Thomas F. Bloom curates Erdős Problems #52. The Formal Conjectures Authors supplied the prior Lean statement Erdos52.erdos_52. Adam Cushman improved the lower bound for real sets, which also applies to integer sets. Thomas F. Bloom, Will Sawin, Carl Schildkraut and Dmitrii Zhelezov disproved the real analogue. That construction concerns real algebraic integers in fields of growing degree.\n\nPaul Erdős 于 1976 年发表此猜想。Paul Erdős 与 Endre Szemerédi 在 1983 年论文的定理 1 中给出开创性的双侧估计。Thomas F. Bloom 整理了 Erdős 问题库第 52 题。Formal Conjectures 作者提供了先行 Lean 题面 Erdos52.erdos_52。Adam Cushman 改进了实数集下界，该下界也适用于整数集。Thomas F. Bloom、Will Sawin、Carl Schildkraut 和 Dmitrii Zhelezov 否证了实数版本，构造使用次数随规模增长的数域中的实代数整数。",
-        "revision": "c39542861a1c01f7bc07565332a9bd000ca48987",
-        "sha256": "a821e312f795048c0eb7c2a34a2725668eb056a3a61ae3568bae472ab13968a1"
+        "revision": "5782e276827a6d6ef37fc609851a938f1a7c0442",
+        "sha256": "2625f5a87ec3300224275a717d007215ee296389bc349918caac5f5ae52596a7"
       },
       "state": "preparing",
       "target_digest": "c43eec0174c11d9b1ea123b472b0e6c0927090fd00fb90b8ef4b114377a133fe"
