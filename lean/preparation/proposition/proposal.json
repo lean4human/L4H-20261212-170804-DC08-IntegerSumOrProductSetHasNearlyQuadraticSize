@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $\\varepsilon>0$",
+      "id": "positive-epsilon",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant $C_\\varepsilon$ may depend on $\\varepsilon$ and is uniform in $A$.",
+      "id": "positive-uniform-constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n    ∀ A : Finset ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite nonempty set $A\\subseteq\\mathbb{Z}$",
+      "id": "finite-nonempty-integer-sets",
+      "lean_fragment": "∀ A : Finset ℤ, A.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sumset is $A+A=\\{a+b:a,b\\in A\\}$ and the product set is $AA=\\{ab:a,b\\in A\\}$. Both sets contain distinct values and allow $a=b$.",
+      "id": "pointwise-sum-and-product",
+      "lean_fragment": "(max (A + A).card (A * A).card : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\max\\bigl(|A+A|,\\,|AA|\\bigr)\\ge C_\\varepsilon |A|^{2-\\varepsilon}\\,?$$",
+      "id": "nearly-quadratic-lower-bound",
+      "lean_fragment": "C * Real.rpow (A.card : ℝ) (2 - ε) ≤\n        ((max (A + A).card (A * A).card : ℕ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5782e276827a6d6ef37fc609851a938f1a7c0442",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target spells out the positive real constant for each positive epsilon and requires it to work for every finite nonempty set of integers. A proof or a disproof of this target would settle the integer question in Erdős Problems #52.",
+      "credit": "Paul Erdős posed the conjecture in print in 1976. Erdős and Endre Szemerédi gave the foundational partial bounds in 1983. Thomas F. Bloom curates the problem record, and the Formal Conjectures Authors supplied a prior Lean statement. Adam Cushman improved the lower bound. Thomas F. Bloom, Will Sawin, Carl Schildkraut and Dmitrii Zhelezov disproved the real analogue.",
+      "motivation": "Addition and multiplication can expose different kinds of structure in the same finite set. The integer sum–product conjecture asks whether one of the two operations always produces nearly quadratically many distinct values.",
+      "statement": "For every $\\varepsilon>0$, does there exist a real constant $C_\\varepsilon>0$ such that every finite nonempty set $A\\subseteq\\mathbb{Z}$ satisfies\n$$\\max\\bigl(|A+A|,\\,|AA|\\bigr)\\ge C_\\varepsilon |A|^{2-\\varepsilon}\\,?$$",
+      "title": "Erdős–Szemerédi sum–product conjecture for finite sets of integers"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确要求每个正的 ε 有一个正实常数，且该常数对所有有限非空整数集通用。证明或否证这个目标即可回答 Erdős 问题库第 52 题的整数主问。",
+      "credit": "Paul Erdős 于 1976 年发表该猜想。他与 Endre Szemerédi 于 1983 年给出开创性的部分界。Thomas F. Bloom 整理了题库条目，Formal Conjectures 作者提供了先行 Lean 题面。Adam Cushman 改进了下界。Thomas F. Bloom、Will Sawin、Carl Schildkraut 和 Dmitrii Zhelezov 否证了实数版本。",
+      "motivation": "同一个有限集合在加法和乘法下可以表现出不同的结构。整数和积猜想问，两种运算中是否总有一种能产生接近平方数量的不同取值。",
+      "statement": "对每个 $\\varepsilon>0$，是否存在实常数 $C_\\varepsilon>0$，使得每个有限非空整数集 $A\\subseteq\\mathbb{Z}$ 都满足\n$$\\max\\bigl(|A+A|,\\,|AA|\\bigr)\\ge C_\\varepsilon |A|^{2-\\varepsilon}\\,?$$",
+      "title": "有限整数集的 Erdős–Szemerédi 和积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-170804-DC08-IntegerSumOrProductSetHasNearlyQuadraticSize",
+  "review_scope": {
+    "boundary_cases": "空集在冻结目标中被排除，在固定上游 0 < ε < 1 的范围内两边同为零。单元素集给出 C ≤ 1。对 ε ≥ 1 可由任一适当较小的正参数单调推出。",
+    "correspondence": {
+      "conclusion": "最大基数至少为 C 乘以 |A| 的 2−ε 次实幂。冻结 Prop 的真假对应原问的答案。",
+      "correspondence": "中英题面与 Lean 量词顺序、整数域、基数、大小关系和实幂均相符。历史的并集计数只差常数因子。固定上游的窄 ε 范围及空集条件按审计所述等价。",
+      "definitions": "对同一有限整数集的全体二元有序对求和、求积，并分别按不同取值计数。用二者基数的最大值作比较。",
+      "hypotheses": "ε 是正实数。对每个 ε 先取一个正实数 C，然后考察所有有限非空整数集 A。",
+      "reviewer": "site-review-tdTXEus8pp69xhU84eoCEz-Emr_adwDHhMxNm8nL61g",
+      "scope": "整数二元主问单独成题。实数和复数版本、有限域、固定高重数变体、图限制版本和小和集特例只用于核对范围与文献归功。",
+      "source_statement": "Erdős Problems #52 的有限整数集二元和积主问。来源可追溯至 Paul Erdős 1976 年论文 PDF 第 10 页、1980 年综述印刷第 112 页和与 Endre Szemerédi 合著的 1983 年论文第 213 页式（1）后的首项猜想。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib 并打开 Pointwise。E52.lean 用于题意比对。KaTeX 0.19.1 对每种语言渲染了四处题面公式和六处假设公式。",
+    "domains": "ε、C、指数与不等式在实数中。A 属于 Finset ℤ。基数先为自然数，再转成实数比较。",
+    "nonvacuity": "正实数 C 必须对任意大的 A 通用。任取 0 < ε < 1，指数超过 1，单靠固定一个加数所得 |A+A| ≥ |A| 无法推出此目标。",
+    "preparer": "site-publication-5782e276827a6d6ef37fc609851a938f1a7c0442",
+    "reviewer": "site-review-tdTXEus8pp69xhU84eoCEz-Emr_adwDHhMxNm8nL61g",
+    "source_sha256": "2625f5a87ec3300224275a717d007215ee296389bc349918caac5f5ae52596a7",
+    "target_digest": "c43eec0174c11d9b1ea123b472b0e6c0927090fd00fb90b8ef4b114377a133fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős (1976), PDF page 10, the paragraph on the distinct values among pairwise sums and products. Erdős (1980), printed p. 112, gives the integer formulation. Erdős and Szemerédi (1983), p. 213, the conjecture immediately following equation (1). Erdős Problems #52 states the finite-integer-set formulation.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture in print in 1976. Paul Erdős and Endre Szemerédi gave the foundational two-sided estimates in Theorem 1 of their 1983 paper. Thomas F. Bloom curates Erdős Problems #52. The Formal Conjectures Authors supplied the prior Lean statement Erdos52.erdos_52. Adam Cushman improved the lower bound for real sets, which also applies to integer sets. Thomas F. Bloom, Will Sawin, Carl Schildkraut and Dmitrii Zhelezov disproved the real analogue. That construction concerns real algebraic integers in fields of growing degree.\n\nPaul Erdős 于 1976 年发表此猜想。Paul Erdős 与 Endre Szemerédi 在 1983 年论文的定理 1 中给出开创性的双侧估计。Thomas F. Bloom 整理了 Erdős 问题库第 52 题。Formal Conjectures 作者提供了先行 Lean 题面 Erdos52.erdos_52。Adam Cushman 改进了实数集下界，该下界也适用于整数集。Thomas F. Bloom、Will Sawin、Carl Schildkraut 和 Dmitrii Zhelezov 否证了实数版本，构造使用次数随规模增长的数域中的实代数整数。",
+    "revision": "5782e276827a6d6ef37fc609851a938f1a7c0442",
+    "sha256": "2625f5a87ec3300224275a717d007215ee296389bc349918caac5f5ae52596a7"
+  },
+  "source_digest": "2625f5a87ec3300224275a717d007215ee296389bc349918caac5f5ae52596a7",
+  "sources": {
+    "README.md": {
+      "sha256": "2625f5a87ec3300224275a717d007215ee296389bc349918caac5f5ae52596a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧\n    ∀ A : Finset ℤ, A.Nonempty →\n      C * Real.rpow (A.card : ℝ) (2 - ε) ≤\n        ((max (A + A).card (A * A).card : ℕ) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "c43eec0174c11d9b1ea123b472b0e6c0927090fd00fb90b8ef4b114377a133fe"
+  },
+  "target_id": "proposition"
+}

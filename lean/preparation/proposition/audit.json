@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε = 0 不在范围内。对于 ε ≥ 1，取上述 δ，非空集合基数 n ≥ 1，所以 n^(2−ε) ≤ n^(2−δ)。",
+      "clause": "positive-epsilon",
+      "conclusion": "对每个合格的 ε 都要给出后续的正数统一下界。",
+      "definitions": "原题下标 ε 指明隐含常数的参数，Lean 用同一个 ε 构造指数 2 − ε。",
+      "dependencies": "实数序与底数至少为 1 时的实幂指数单调性用于核对与固定上游的等价性。",
+      "hypotheses": "严格要求 ε > 0。由固定上游的 0 < δ < 1 可取 δ = min(ε, 1/2)，于是 0 < δ < 1 且 δ ≤ ε。",
+      "nonvacuity": "ε = 1/2 是实质用例，要求同一正数系数对任意规模的整数集给出 3/2 次幂下界。",
+      "quantifiers": "ε 是最外层全称量化的实数。",
+      "scope_and_credit": "对应 Erdős Problems #52 整数主问。固定 Formal Conjectures 声明采用逻辑等价的窄参数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任何单元素集合的和集、积集都各有一个元素，因而合法的 C 必须满足 C ≤ 1。",
+      "clause": "positive-uniform-constant",
+      "conclusion": "每个 ε 只需找到一个正的 C。它可随 ε 变化。",
+      "definitions": "C 是实数，展开原题的 Vinogradov 记号 ≫ 的正比例常数。",
+      "dependencies": "只使用实数序和显示的量词、合取。历史的大集合版本可用有限个小基数的正下界缩小 C。",
+      "hypotheses": "0 < C 排除平凡的零下界或负下界。结论与 C 的正性通过合取关联。",
+      "nonvacuity": "允许 C 随 A 改变会使结论失去统一下界的内容。Lean 的量词顺序排除了这种选择。",
+      "quantifiers": "先对 ε 取 C，再对 A 全称量化。固定 ε 后，同一个 C 适用于全部 A。",
+      "scope_and_credit": "把 #52 的隐含常数显式化。1983 年式（1）后的陈述使用随 ε 变化的规模阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结目标排除空集。固定上游在 0 < ε < 1 时可包含空集，因为两侧均为零。上游范围内 2−ε > 0，因此空集不会改变真假。",
+      "clause": "finite-nonempty-integer-sets",
+      "conclusion": "同一估计覆盖每个符合条件的 A。",
+      "definitions": "Finset ℤ 表示无重复元素的有限整数集。A.Nonempty 要求集合至少有一个元素。",
+      "dependencies": "Mathlib 的 Finset、整数、基数和非空谓词。",
+      "hypotheses": "准许负整数、零及正整数。集合不需要凸性、稠密性、素性或小倍增条件。",
+      "nonvacuity": "{0}、{-1, 0, 1} 及任意长的整数区间均可代入。",
+      "quantifiers": "在 C 固定之后，对全部整数有限集量化。",
+      "scope_and_credit": "Erdős 1980 年综述印刷第 112 页明确写整数。1983 年正整数陈述可经同号子集和取负化为相同的渐近问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A = {-1,0,1} 时，和集有 5 个元素，积集有 3 个元素，最大值是 5。重复取值只计一次。",
+      "clause": "pointwise-sum-and-product",
+      "conclusion": "比较两个集合基数的较大者。历史原文中把和积一起计数的并集大小介于二者基数的最大值和其两倍之间。",
+      "definitions": "Pointwise 作用域把 Finset 上的加法和乘法解释为逐点和集、积集。card 对去重后的取值计数。",
+      "dependencies": "Mathlib 的 Pointwise Finset 整数加法、乘法与自然数基数。",
+      "hypotheses": "配对的两个输入都属于同一个整数集 A。",
+      "nonvacuity": "对非空 A 固定其中一个加数，平移给出从 A 到 A+A 的单射，故最大值至少是 |A|。",
+      "quantifiers": "两个运算各使用所有有序对 (a,b) ∈ A × A，允许相同元素配对。",
+      "scope_and_credit": "上述配对对应 1983 年印刷第 213 页式（1）的 i ≤ j。交换律使只枚举 i ≤ j 与枚举所有配对得到同样的取值集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "基数为 1 时任一指数的实幂仍为 1。ε = 2 时下界为 C，ε > 2 时底数为正，负指数有定义。",
+      "clause": "nearly-quadratic-lower-bound",
+      "conclusion": "Lean 以左侧下界 ≤ 右侧最大基数表达原文的 ≥。证明整个 Prop 或其否定可直接回答是非主问。",
+      "definitions": "先在自然数中取两个基数的最大值，再转成实数。Real.rpow 对转为实数的 |A| 取实指数 2−ε。",
+      "dependencies": "Mathlib 的自然数到实数强制转换、实乘法和 Real.rpow。目标中没有引用上游的待证声明。",
+      "hypotheses": "有效参数为 ε > 0、C > 0 及 |A| ≥ 1。",
+      "nonvacuity": "任意小的正 ε 都须满足目标。Cushman 的单个低于 2 的极限指数和仅对有限规模的验证不能给出这一结论。",
+      "quantifiers": "不等式位于 ∀ ε > 0、∃ C > 0、∀ 非空整数有限集 A 之内。",
+      "scope_and_credit": "Cushman 的定理给出部分下界。Bloom、Sawin、Schildkraut、Zhelezov 的反例用于实数域。两者在管理详情中都作为背景引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0baa77f540c24b8794287db4b5c892d772d00c6e1cb0047464f49a37d93c5ea5",
+  "repository": "lean4human/L4H-20261212-170804-DC08-IntegerSumOrProductSetHasNearlyQuadraticSize",
+  "reviewer_operation": "site-review-tdTXEus8pp69xhU84eoCEz-Emr_adwDHhMxNm8nL61g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős Problems #52 正文只有一个整数主问，要求每个正 ε 对所有有限整数集给出指数 2−ε 的统一下界。Paul Erdős 1976 年论文 PDF 第 10 页把两两求和与求积所得的不同数值合计，文中讨论整数、实数、复数并回忆约 18 个月前提出。1980 年综述印刷第 112 页明确用严格递增的整数集合。Erdős 与 Szemerédi 1983 年合著第 213 页式（1）用正整数和 1 ≤ i ≤ j ≤ n，紧接的第一项猜想使用随 ε 取的规模阈值。设 M 为现代写法的最大基数，U 为两种取值的并集基数，则 M ≤ U ≤ 2M。对任意基数 n ≥ 2 的整数集，去掉零后可取一个至少含 n/4 个元素的同号子集。必要时整体取负，两个像集的基数都保持，再用子集包含关系将正整数下界传回原集合。先取 δ = min(ε, 1/2)，指数 2−δ 为正，且 n^(2−ε) ≤ n^(2−δ)。对阈值下的有限个正基数，用 M ≥ 1 缩小统一常数。反向可用更小的指数损失 δ < ε 吸收常数并恢复历史写法中的严格渐近不等式。固定上游的整数声明用 0 < ε < 1 且允许空集，在此范围空集两边同为零。冻结目标限制非空、扩展到所有正 ε 并把实幂写成 Real.rpow，故等价。上游 erdos_52 的证明体是 sorry，实数指数是另一条定义。#52 正文的实数、复数、有限域及固定更高重数变体属于扩展。#53 允许任意选取不重复元素，问其子集和与子集积的并集是否超过每个固定多项式规模。题库记 Chang 已解。#808 仅允许图的边配对，题库记 Alon、Ruzsa、Solymosi 已否证。#818 假设小和集，题库记 Solymosi 已证。三者均有各自定义域或假设。1983 年定理 1 给出极小可能取值数的较弱双侧估计。Cushman 定理 1.3 的指数为 1962/1469−ε，经整数嵌入适用。Bloom 等定理 1.1 给出实数反例，并在引言明确保留整数问题。公开问题数据第 52 条标为 open，已有形式化题面。管理详情恰以 original-conjecture 和 open-as-of 保存原始猜想与状态，其余相关结果和题面均为背景。现有证据支持将主问登记为 open-question、conjecture。",
+  "source_digest": "2625f5a87ec3300224275a717d007215ee296389bc349918caac5f5ae52596a7",
+  "target_id": "proposition"
+}
